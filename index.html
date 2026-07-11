@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pramsamsha</title>
+    <style>
+        /* Elegant Blush & Rose Gold Aesthetic */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 50%, #ffd1d1 100%);
+            font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(224, 122, 140, 0.15);
+            max-width: 500px;
+            width: 85%;
+            border: 1px solid rgba(255, 182, 193, 0.5);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: #b84a62;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .story-text {
+            color: #555555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        .highlight {
+            color: #c95b74;
+            font-weight: 600;
+        }
+
+        .question {
+            color: #a8334d;
+            font-size: 1.6rem;
+            font-style: italic;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Evolving Cute Persuasion Box */
+        #persuasionBox {
+            color: #b84a62;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            min-height: 24px;
+            margin-top: -15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+
+        /* Clean, Sophisticated Options */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 16px 25px;
+            font-size: 1.05rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        .choice-btn {
+            background-color: #b84a62;
+            color: white;
+            box-shadow: 0 4px 15px rgba(184, 74, 98, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .choice-btn:hover {
+            background-color: #cb5871;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(184, 74, 98, 0.3);
+        }
+
+        /* The Runaway Button */
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #888888;
+            position: fixed;
+            z-index: 999;
+            padding: 10px 25px;
+            font-size: 0.95rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Soft Floating Petals Background */
+        .petal {
+            position: absolute;
+            background-color: #ffb3c1;
+            border-radius: 150% 0 150% 150%;
+            animation: floatDown 6s linear infinite;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Proposal Screen -->
+    <div class="container" id="proposalBox">
+        <h1>Dear Pramsamsha,</h1>
+        
+        <p class="story-text">
+            Ever since the days at <span class="highlight">Sukuna Secondary School</span>, you have stayed on my mind. 
+            There is a quiet grace about you that completely caught my attention, and over time, my feelings have only grown deeper. 
+            This is <span class="highlight">Samip</span>, and I wanted to ask you a question straight from my heart...
+        </p>
+        
+        <div class="question">Will you be my girl?</div>
+        
+        <!-- Interactive cute request prompt -->
+        <div id="persuasionBox"></div>
+        
+        <div class="options-container">
+            <button class="choice-btn" id="yesBtn1" onclick="acceptProposal('Yes, I would love to.')">
+                Yes, I would love to.
+            </button>
+            <button class="choice-btn" id="yesBtn2" onclick="acceptProposal('Let\'s start this beautiful journey together.')">
+                Let's start this beautiful journey together.
+            </button>
+        </div>
+
+        <!-- Runaway No Button -->
+        <button id="noBtn" onmouseover="dodgeAndPersuade()" onclick="dodgeAndPersuade()">No</button>
+    </div>
+
+    <!-- Elegant Success Screen -->
+    <div class="container hidden fade-in" id="successBox">
+        <h1 style="font-size: 2rem; color: #b84a62; margin-bottom: 20px;">You've made me incredibly happy.</h1>
+        <p class="story-text" style="font-size: 1.15rem; line-height: 1.9;">
+            Thank you, Pramsamsha. Knowing we are on the same page means the world to me. <br><br>
+            I promise to cherish you and look after your heart. <br>
+            <span style="font-style: italic; color: #a8334d; font-weight: 500;">— Samip</span>
+        </p>
+    </div>
+
+    <script>
+        // List of cute, romantic prompts when she moves toward 'No'
+        const prompts = [
+            "Are you sure? Give it a thought... ✨",
+            "I promise to always make you smile. 🌸",
+            "We would make the best story. 📖❤️",
+            "Just think of all the memories we'll make. 💫",
+            "Even the button knows we belong together! 😉",
+            "I'll always look after your heart. 🌹",
+            "Saying yes will make today unforgettable."
+        ];
+        
+        let promptIndex = 0;
+
+        // Make the No button fly away AND update the romantic text
+        function dodgeAndPersuade() {
+            const noBtn = document.getElementById('noBtn');
+            const persuasionBox = document.getElementById('persuasionBox');
+            const yesBtn1 = document.getElementById('yesBtn1');
+            const yesBtn2 = document.getElementById('yesBtn2');
+            
+            // 1. Move the No button to a random spot
+            const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // 2. Change the cute request text smoothly
+            persuasionBox.style.opacity = 0;
+            setTimeout(() => {
+                persuasionBox.innerText = prompts[promptIndex];
+                persuasionBox.style.opacity = 1;
+                // Loop through prompts
+                promptIndex = (promptIndex + 1) % prompts.length;
+            }, 150);
+
+            // 3. Make the 'Yes' buttons subtly grow bigger each time she tries to refuse!
+            const currentScale1 = yesBtn1.style.transform ? parseFloat(yesBtn1.style.transform.replace('scale(', '')) : 1;
+            if (currentScale1 < 1.15) {
+                yesBtn1.style.transform = `scale(${currentScale1 + 0.03})`;
+                yesBtn2.style.transform = `scale(${currentScale1 + 0.03})`;
+            }
+        }
+
+        // Smooth transition to acceptance screen
+        function acceptProposal(selectedChoice) {
+            document.getElementById('proposalBox').classList.add('hidden');
+            document.getElementById('successBox').classList.remove('hidden');
+            
+            // Clean up the No button
+            document.getElementById('noBtn').style.display = 'none';
+            
+            // Increase petal flow beautifully
+            setInterval(() => createPetal(true), 150);
+        }
+
+        // Falling rose petals animation logic
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            const size = Math.random() * 12 + 8;
+            petal.style.width = size + 'px';
+            petal.style.height = (size * 1.3) + 'px';
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 8000);
+        }
+
+        // Continuous gentle background movement
+        setInterval(() => createPetal(), 700);
+    </script>
+</body>
+</html>
